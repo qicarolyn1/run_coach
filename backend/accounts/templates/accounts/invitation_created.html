@@ -1,0 +1,34 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Athlete invitation{% endblock %}
+
+{% block content %}
+  <h1>Athlete invitation</h1>
+  <p>Send this single-use link to your athlete.</p>
+  <label for="invitation-url">Invitation link</label>
+  <input id="invitation-url" type="text" value="{{ invitation_url }}" readonly>
+  <p>
+    <button id="copy-invitation" type="button" class="primary" hidden>Copy link</button>
+    <span id="copy-status" role="status"></span>
+  </p>
+  <p><a href="{% url 'person_account' %}">Back to account</a></p>
+{% endblock %}
+
+{% block extra_body %}
+  <script>
+    const link = document.getElementById("invitation-url");
+    const copy = document.getElementById("copy-invitation");
+    const copyStatus = document.getElementById("copy-status");
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(link.value);
+        copyStatus.textContent = "Link copied.";
+      } catch {
+        link.focus();
+        link.select();
+        copyStatus.textContent = "Link selected. Copy it to share.";
+      }
+    });
+  </script>
+{% endblock %}

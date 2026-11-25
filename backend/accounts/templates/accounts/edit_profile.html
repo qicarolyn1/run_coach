@@ -1,0 +1,15 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Edit profile{% endblock %}
+
+{% block content %}
+  <h1>Edit profile</h1>
+  {% include "accounts/profile_photo.html" %}
+
+  <form method="post" action="{% url 'edit_person_profile' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit" class="primary">Save changes</button>
+    <a href="{% url 'person_account' %}">Cancel</a>
+  </form>
+{% endblock %}

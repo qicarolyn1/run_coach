@@ -1,0 +1,36 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Sign up{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .role-picker { border: 0; padding: 0; }
+    .role-picker legend { margin-bottom: .5rem; padding: 0; }
+    .role-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .25rem; border: 1px solid GrayText; border-radius: .65rem; }
+    .role-toggle label { position: relative; margin: 0; cursor: pointer; }
+    .role-toggle input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+    .role-toggle span { display: block; padding: .65rem; border: 1px solid transparent; border-radius: .4rem; font-weight: 600; text-align: center; }
+    .role-toggle input:checked + span { border-color: currentColor; background: #1d4ed8; color: #fff; }
+    .role-toggle input:focus-visible + span { outline: 2px solid Highlight; outline-offset: 2px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <h1>Sign up</h1>
+  <form method="post">
+    {% csrf_token %}
+    <fieldset class="role-picker">
+      <legend>Choose your role</legend>
+      {{ form.role.errors }}
+      <div class="role-toggle">
+        {% for option in form.role %}
+          <label for="{{ option.id_for_label }}">
+            {{ option.tag }}
+            <span>{{ option.choice_label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <button type="submit" class="primary">Continue</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block page_title %}Profile · Competitive Coaching{% endblock %}
+
+{% block extra_head %}
+  <style>
+    :root {
+      --page: #f6f7fb;
+      --surface: #fff;
+      --ink: #17223a;
+      --muted: #4f5e75;
+      --border: #dbe2ee;
+      --soft: #edf2fa;
+      --accent: #214dcc;
+      --accent-hover: #193ba4;
+      --hero: #14223b;
+      background: var(--page);
+      color: var(--ink);
+    }
+    body { padding: clamp(1.25rem, 4vw, 3rem) 1.25rem; }
+    main { max-width: 56rem; }
+    .profile-page { display: grid; gap: 1.25rem; }
+    .profile-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+      padding: .25rem 0 .5rem;
+    }
+    .profile-brand { display: flex; align-items: center; gap: .625rem; font-weight: 750; }
+    .profile-brand-mark {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: .25rem;
+      background: conic-gradient(var(--ink) 25%, var(--surface) 25% 50%, var(--ink) 50% 75%, var(--surface) 75%) 0 0 / .625rem .625rem;
+    }
+    .profile-nav a { color: var(--muted); font-size: .875rem; font-weight: 650; }
+    .profile-nav a:hover { color: var(--ink); }
+    .profile-header {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 1.6rem);
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      border: 1px solid #30415f;
+      border-radius: 1.25rem;
+      background: var(--hero);
+      color: #fff;
+    }
+    .profile-header .profile-photo {
+      box-sizing: border-box;
+      width: clamp(3.75rem, 12vw, 5.75rem);
+      height: clamp(3.75rem, 12vw, 5.75rem);
+      border: 2px solid #7087ac;
+    }
+    .profile-header .profile-initials { background: #253b61; color: #fff; }
+    .profile-header h1 {
+      margin: 0 0 .3rem;
+      font-size: clamp(1.5rem, 4vw, 2.65rem);
+      letter-spacing: -.035em;
+      overflow-wrap: anywhere;
+    }
+    .profile-handle { margin: 0; color: #bdcbe1; overflow-wrap: anywhere; }
+    .profile-roles { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .8rem 0 0; list-style: none; }
+    .profile-roles li {
+      padding: .25rem .625rem;
+      border: 1px solid #536a8f;
+      border-radius: 100vmax;
+      background: #253b61;
+      color: #e0eaff;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .profile-button {
+      box-sizing: border-box;
+      display: inline-flex;
+      min-height: 2.75rem;
+      justify-content: center;
+      align-items: center;
+      padding: .55rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: .625rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .875rem;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+    }
+    .profile-button:hover { background: var(--soft); }
+    .profile-button--edit { border-color: #637a9e; background: #223653; color: #fff; }
+    .profile-button--edit:hover { background: #31476a; }
+    .profile-button--primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .profile-button--primary:hover { background: var(--accent-hover); }
+    .profile-page :focus-visible { outline: 2px solid #4d76f5; outline-offset: 3px; }
+    .profile-header :focus-visible { outline-color: #adc3ff; }
+    .profile-connections { display: grid; gap: 1.25rem; }
+    .connection-panel {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--surface);
+    }
+    .connection-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+    .connection-header h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+    .connection-count { margin-left: .35rem; color: var(--muted); font-size: .875rem; font-weight: 600; }
+    .connection-list { padding: 0; margin: .875rem 0 0; list-style: none; }
+    .connection-row { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--border); }
+    .connection-row:last-child { padding-bottom: 0; }
+    .connection-avatar {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--soft);
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .connection-name { min-width: 0; overflow-wrap: anywhere; }
+    .connection-name span { display: block; margin-top: .1rem; color: var(--muted); font-size: .875rem; }
+    .connection-empty { margin: .875rem 0 0; padding: .875rem 1rem; border-radius: .625rem; background: var(--soft); color: var(--muted); }
+    .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+    .profile-page form { margin: 0; }
+
+    @media (min-width: 46rem) {
+      .profile-connections--dual { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    @media (max-width: 34rem) {
+      .profile-header { grid-template-columns: auto minmax(0, 1fr); }
+      .profile-button--edit { grid-column: 2; justify-self: start; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #0d1627;
+        --surface: #172339;
+        --ink: #edf2fc;
+        --muted: #b5c2d9;
+        --border: #35445d;
+        --soft: #22314c;
+        --accent: #3159d5;
+        --accent-hover: #2349c1;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="profile-page">
+    <nav class="profile-nav" aria-label="Account navigation">
+      <span class="profile-brand"><span class="profile-brand-mark" aria-hidden="true"></span>Competitive Coaching</span>
+      <a href="{{ web_url }}"><span aria-hidden="true">←</span> Back to dashboard</a>
+    </nav>
+
+    <header class="profile-header">
+      {% include "accounts/profile_photo.html" %}
+      <div>
+        <h1>{{ user.get_full_name|default:user.username }}</h1>
+        <p class="profile-handle">@{{ user.username }}</p>
+        {% if user.is_coach or user.is_athlete %}
+          <ul class="profile-roles" aria-label="Roles">
+            {% if user.is_coach %}<li>Coach</li>{% endif %}
+            {% if user.is_athlete %}<li>Athlete</li>{% endif %}
+          </ul>
+        {% endif %}
+      </div>
+      <a class="profile-button profile-button--edit" href="{% url 'edit_person_profile' %}">Edit profile</a>
+    </header>
+
+    {% if user.is_coach or user.is_athlete %}
+      <div class="profile-connections{% if user.is_coach and user.is_athlete %} profile-connections--dual{% endif %}">
+        {% if user.is_coach %}
+          <section class="connection-panel" aria-labelledby="athletes-heading">
+            <header class="connection-header">
+              <h2 id="athletes-heading">Athletes <span class="connection-count">{{ athletes|length }}</span></h2>
+              <form method="post" action="{% url 'create_relationship_invitation' %}">
+                {% csrf_token %}
+                <button type="submit" class="profile-button profile-button--primary">Connect Athlete</button>
+              </form>
+            </header>
+            {% include "accounts/profile_connections.html" with connections=athletes empty_message="No athletes connected yet." only %}
+          </section>
+        {% endif %}
+
+        {% if user.is_athlete %}
+          <section class="connection-panel" aria-labelledby="coaches-heading">
+            <header class="connection-header">
+              <h2 id="coaches-heading">Coaches <span class="connection-count">{{ coaches|length }}</span></h2>
+            </header>
+            {% include "accounts/profile_connections.html" with connections=coaches empty_message="Open your coach’s invitation link to connect." only %}
+          </section>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <footer class="profile-actions">
+      {% if user.is_coach and not user.is_athlete %}
+        <form method="post" action="{% url 'add_person_role' 'athlete' %}">
+          {% csrf_token %}
+          <button type="submit" class="profile-button">Create an Athlete Account</button>
+        </form>
+      {% elif user.is_athlete and not user.is_coach %}
+        <form method="post" action="{% url 'add_person_role' 'coach' %}">
+          {% csrf_token %}
+          <button type="submit" class="profile-button">Create a Coach Account</button>
+        </form>
+      {% endif %}
+      <form method="post" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="profile-button">Sign out</button>
+      </form>
+    </footer>
+  </div>
+{% endblock %}

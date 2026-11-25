@@ -1,0 +1,17 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Coach invitation{% endblock %}
+
+{% block content %}
+  <h1>Connect with {{ coach.get_full_name }}</h1>
+  <form id="accept-invitation" method="post">
+    {% csrf_token %}
+    <button type="submit" class="primary">Connect</button>
+  </form>
+{% endblock %}
+
+{% block extra_body %}
+  <script>
+    document.getElementById("accept-invitation").requestSubmit();
+  </script>
+{% endblock %}

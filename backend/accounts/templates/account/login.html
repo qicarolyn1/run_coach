@@ -1,0 +1,107 @@
+{% extends "allauth/layouts/base.html" %}
+{% load socialaccount %}
+
+{% block page_title %}Competitive Coaching{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&amp;display=swap">
+  <style>
+    :root { color-scheme: light; background: #fff; }
+    body {
+      box-sizing: border-box;
+      display: grid;
+      min-height: 100svh;
+      padding: 1.25rem;
+      place-items: center;
+      background: #fff;
+    }
+    main { width: min(100%, 27rem); }
+    .sign-in-card {
+      padding: clamp(1.5rem, 6vw, 2.75rem);
+      color: #14213a;
+      text-align: center;
+    }
+    .finish-banner {
+      display: grid;
+      height: 5.625rem;
+      margin-bottom: 1.5rem;
+      place-items: center;
+      background: conic-gradient(#111 25%, #fff 25% 50%, #111 50% 75%, #fff 75%) 0 0 / 1.875rem 1.875rem;
+    }
+    .finish-banner span {
+      padding: .2em .38em;
+      background: #fff;
+      color: #111;
+      font: 900 clamp(1.8rem, 9vw, 3rem) / 1 Georgia, serif;
+      letter-spacing: .06em;
+    }
+    .sign-in-brand { margin: 0 0 1.75rem; color: #1e40af; font-size: 1.5rem; font-weight: 700; }
+    .sign-in-providers { display: grid; gap: .75rem; }
+    .sign-in-providers form { margin: 0; }
+    .sign-in-card .provider-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .625rem;
+      min-height: 3.25rem;
+      padding: .625rem .75rem;
+      border-radius: 99rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .provider-icon {
+      flex: 0 0 auto;
+      width: 1.25rem;
+      height: 1.25rem;
+      object-fit: contain;
+    }
+    .sign-in-card .provider-button--google {
+      border-color: #747775;
+      background: #fff;
+      color: #1f1f1f;
+      font-family: "Google Sans", sans-serif;
+      font-weight: 500;
+    }
+    .sign-in-card .provider-button--google:hover { background: #f4f7fc; }
+    .sign-in-card .provider-button--facebook {
+      border-color: #244990;
+      background: #244990;
+      color: #fff;
+    }
+    .sign-in-card .provider-button--facebook:hover { background: #1d3b76; }
+    .sign-in-card :focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    .sign-in-footer { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+    .sign-in-footer a { color: #1e40af; font-weight: 600; }
+    .sign-in-empty { margin: 0; color: #475569; }
+
+  </style>
+{% endblock %}
+
+{% block content %}
+  <section class="sign-in-card" aria-labelledby="sign-in-heading">
+    <div class="finish-banner" aria-hidden="true"><span>FINISH</span></div>
+    <h1 id="sign-in-heading" class="sign-in-brand">Competitive Coaching</h1>
+
+    {% get_providers as providers %}
+    <div class="sign-in-providers">
+      {% for provider in providers %}
+        <form method="post" action="{% provider_login_url provider %}">
+          {% csrf_token %}
+          {{ redirect_field }}
+          <button type="submit" class="provider-button provider-button--{{ provider.id }}">
+            {% if provider.id == "google" %}
+              <img class="provider-icon" src="https://developers.google.com/static/identity/images/g-logo.png" alt="" width="20" height="20" referrerpolicy="no-referrer">
+            {% elif provider.id == "facebook" %}
+              <img class="provider-icon" src="https://www.facebook.com/images/fb_icon_325x325.png" alt="" width="20" height="20" referrerpolicy="no-referrer">
+            {% endif %}
+            <span>Sign in with {{ provider.name }}</span>
+          </button>
+        </form>
+      {% empty %}
+        <p class="sign-in-empty">Google and Facebook sign-in will be available after their credentials are configured.</p>
+      {% endfor %}
+    </div>
+
+    <p class="sign-in-footer"><a href="{% url 'person_signup' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}">Create an account</a></p>
+  </section>
+{% endblock %}

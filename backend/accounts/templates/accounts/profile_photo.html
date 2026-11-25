@@ -1,0 +1,5 @@
+{% if user.profile_photo %}
+  <img class="profile-photo" src="{% url 'person_photo' %}" alt="Profile photo" width="96" height="96">
+{% else %}
+  <span class="profile-photo profile-initials" aria-hidden="true">{{ user.first_name|first }}{{ user.last_name|first }}</span>
+{% endif %}

@@ -1,0 +1,9 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Invitation unavailable{% endblock %}
+
+{% block content %}
+  <h1>Invitation unavailable</h1>
+  <p>{{ message }}</p>
+  <p><a href="{% url 'person_account' %}">Back to account</a></p>
+{% endblock %}

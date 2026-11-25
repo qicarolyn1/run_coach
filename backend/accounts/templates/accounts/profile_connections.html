@@ -1,0 +1,17 @@
+{% if connections %}
+  <ul class="connection-list">
+    {% for person in connections %}
+      <li class="connection-row">
+        <span class="connection-avatar" aria-hidden="true">
+          {% if person.first_name or person.last_name %}{{ person.first_name|first }}{{ person.last_name|first }}{% else %}{{ person.username|first }}{% endif %}
+        </span>
+        <div class="connection-name">
+          <strong>{{ person.get_full_name|default:person.username }}</strong>
+          <span>@{{ person.username }}</span>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="connection-empty">{{ empty_message }}</p>
+{% endif %}

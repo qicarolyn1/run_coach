@@ -1,0 +1,14 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block head_title %}Create your profile{% endblock %}
+
+{% block content %}
+  <h1>Create your profile</h1>
+  <p>{{ role_label }} · <a href="{% url 'person_signup' %}?step=profile">Change role</a></p>
+  <form method="post" action="{% url 'socialaccount_signup' %}">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {{ redirect_field }}
+    <button type="submit" class="primary">Create account</button>
+  </form>
+{% endblock %}

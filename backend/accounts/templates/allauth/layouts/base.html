@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block page_title %}{% block head_title %}Account{% endblock %} · Run Coach{% endblock %}</title>
+    <style>
+      :root { color-scheme: light dark; color: CanvasText; background: Canvas; font-family: system-ui, sans-serif; }
+      body { margin: 0; padding: 3rem 1.25rem; }
+      main { max-width: 27rem; margin: auto; }
+      h1 { margin: 0 0 1.25rem; font-size: 1.85rem; line-height: 1.2; }
+      a { color: inherit; text-underline-offset: .2em; }
+      button, input { font: inherit; }
+      button { border: 1px solid GrayText; border-radius: .5rem; padding: .6rem .9rem; cursor: pointer; }
+      form { margin-block: .75rem; }
+      form > div, fieldset { margin-block: 1rem; }
+      fieldset { border: 1px solid GrayText; border-radius: .5rem; }
+      label { display: block; margin-bottom: .25rem; }
+      input[type="text"] { box-sizing: border-box; display: block; width: 100%; border: 1px solid GrayText; border-radius: .5rem; padding: .55rem .65rem; }
+      input[type="file"] { display: block; max-width: 100%; margin-block: .5rem; }
+      .profile-photo { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; }
+      .profile-initials { display: grid; place-items: center; background: ButtonFace; color: ButtonText; font-size: 1.75rem; font-weight: 600; text-transform: uppercase; }
+      .helptext { font-size: .875rem; }
+      .errorlist { color: #b91c1c; }
+      .provider-button { width: 100%; background: ButtonFace; color: ButtonText; }
+      .primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+      dt { font-weight: 600; }
+      dd { margin: .25rem 0 1rem; }
+      @media (prefers-color-scheme: dark) { .errorlist { color: #f87171; } }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <main>
+      {% if messages %}
+        <ul>
+          {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    {% block extra_body %}{% endblock %}
+  </body>
+</html>
